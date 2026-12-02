@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: muselink-server
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: SERVER_ENV
+        value: production
+      - key: DATABASE_CONNECTION_STRING
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
