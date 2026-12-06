@@ -670,15 +670,15 @@ I will walk through these in the browser before submitting.
 
 ### Deployment
 
-- [ ] The client is on Vercel, the server is on Render, and the database is on Atlas.
-- [ ] Login on the deployed site survives a refresh.
-- [ ] Deployed search returns iTunes results.
-- [ ] `CLIENT_URL` is the Vercel origin, and the browser sends the session cookie.
+- [x] The client is on Vercel, the server is on Render, and the database is on Atlas.
+- [x] Login on the deployed site survives a refresh.
+- [x] Deployed search returns iTunes results.
+- [x] `CLIENT_URL` is the Vercel origin, and the browser sends the session cookie.
 
 ### Submission
 
-- [ ] GitHub repository link.
-- [ ] Vercel URL and Render URL.
+- [x] GitHub repository link.
+- [x] Vercel URL and Render URL.
 - [x] GitHub UML Design wiki. Page name is `Design`.
-- [ ] Seed accounts for one artist, one producer, and one industry professional, with passwords documented for grading.
+- [x] Seed accounts for one artist, one producer, and one industry professional, with passwords documented for grading.
 - [ ] The bottom of the assignment page checked again, in case the missing field-validation items were added back.

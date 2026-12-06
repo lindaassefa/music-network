@@ -59,9 +59,13 @@ This repository contains both apps together.
 
 ## Deploy
 
-Do not deploy until these values are set. The production server exits if `SESSION_SECRET` or `CLIENT_URL` is missing. A production client build fails if `NEXT_PUBLIC_HTTP_SERVER` is missing. There is no localhost fallback in production.
+- Frontend: https://muselink-woad.vercel.app
+- API: https://muselink-server.onrender.com
+- Database: MongoDB Atlas, database `muselink`
 
-- Vercel project root: `client`. Set `NEXT_PUBLIC_HTTP_SERVER` to the Render origin, with no trailing slash, for example `https://muselink-server.onrender.com`.
-- Render service root: `server`. `render.yaml` sets `SERVER_ENV=production` and expects `DATABASE_CONNECTION_STRING`, `CLIENT_URL`, and `SESSION_SECRET`. `CLIENT_URL` must be the exact Vercel origin, for example `https://muselink.vercel.app`. Production CORS allows that origin only.
+The production server exits if `SESSION_SECRET` or `CLIENT_URL` is missing. A production client build fails if `NEXT_PUBLIC_HTTP_SERVER` is missing. There is no localhost fallback in production.
+
+- Vercel project root: `client`. `NEXT_PUBLIC_HTTP_SERVER` is `https://muselink-server.onrender.com`.
+- Render service root: `server`. `render.yaml` sets `SERVER_ENV=production`. `CLIENT_URL` is `https://muselink-woad.vercel.app`. Production CORS allows that origin only.
 - Sessions are stored in the same MongoDB database. In production the cookie is `sameSite: "none"` and `secure: true`, and Express trusts the proxy. Leave `COOKIE_DOMAIN` unset unless the login cookie disappears after refresh.
 - The class diagram is on the wiki page named `Design`: https://github.com/lindaassefa/music-network/wiki/Design. The same diagram is in `PROJECT_PLAN.md`.
