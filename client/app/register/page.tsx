@@ -34,6 +34,10 @@ export default function RegisterPage() {
       setError("Name, username, password, and role are required.");
       return;
     }
+    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setError("Enter a valid email address.");
+      return;
+    }
     setError("");
     try {
       const user = await client.signup(form);

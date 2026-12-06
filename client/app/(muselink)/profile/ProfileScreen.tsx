@@ -87,6 +87,10 @@ export default function ProfileScreen({ profileId }: { profileId?: string }) {
 
   const save = async () => {
     if (!form) return;
+    if ((form.email ?? "").trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email!.trim())) {
+      setError("Enter a valid email address.");
+      return;
+    }
     setError("");
     try {
       const updated = await accountClient.updateUser({
@@ -219,7 +223,7 @@ export default function ProfileScreen({ profileId }: { profileId?: string }) {
             <input id="location" className={control} placeholder="City" value={form.location ?? ""} onChange={(event) => setField("location", event.target.value)} />
           </Field>
           <Field id="visibility" label="Profile visibility">
-            <select id="visibility" className={control} value={form.profileVisibility ?? "PUBLIC"} onChange={(event) => setField("profileVisibility", event.target.value)}>
+            <select id="visibility" className={control} placeholder="Public or private" value={form.profileVisibility ?? "PUBLIC"} onChange={(event) => setField("profileVisibility", event.target.value)}>
               <option value="PUBLIC">Public</option>
               <option value="PRIVATE">Private</option>
             </select>
@@ -236,7 +240,7 @@ export default function ProfileScreen({ profileId }: { profileId?: string }) {
                 <input id="instruments" className={control} placeholder="voice, piano" value={instrumentText} onChange={(event) => setInstrumentText(event.target.value)} />
               </Field>
               <label className="mb-3 flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={Boolean(form.seeking)} onChange={(event) => setField("seeking", event.target.checked)} />
+                <input type="checkbox" placeholder="Open to work" checked={Boolean(form.seeking)} onChange={(event) => setField("seeking", event.target.checked)} />
                 Open to work
               </label>
             </>

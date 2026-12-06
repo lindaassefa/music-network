@@ -84,9 +84,17 @@ export default function DiscoverScreen() {
       {loading && <p>Searching MusicBrainz...</p>}
       {!loading && criteria && artists.length === 0 && !error && <p>No artists for “{criteria}”.</p>}
       <ul className="space-y-3">
-        {artists.map((artist) => (
+        {artists.map((artist) => {
+          const query = new URLSearchParams({
+            ...(criteria ? { criteria } : {}),
+            ...(offset ? { listOffset: String(offset) } : {}),
+          }).toString();
+          return (
           <li key={artist.mbid}>
-            <Link href={`/artists/${artist.mbid}`} className={`${card} block p-4 transition hover:-translate-y-0.5`}>
+            <Link
+              href={query ? `/artists/${artist.mbid}?${query}` : `/artists/${artist.mbid}`}
+              className={`${card} block p-4 transition hover:-translate-y-0.5`}
+            >
               <p className="font-medium">{artist.name}</p>
               <p className="text-sm text-stone-600">
                 {[artist.artistType, artist.country, artist.disambiguation].filter(Boolean).join(" · ")}
@@ -94,7 +102,8 @@ export default function DiscoverScreen() {
               <p className="mt-2 text-xs uppercase tracking-wide text-stone-500">MusicBrainz listing</p>
             </Link>
           </li>
-        ))}
+          );
+        })}
       </ul>
       {!loading && count > limit && (
         <div className="mt-4 flex items-center justify-between text-sm">

@@ -1,4 +1,3 @@
-import { v4 as uuidv4 } from "uuid";
 import ActivitiesDao from "./Activities/dao";
 import ApplicationsDao from "./Applications/dao";
 import BookmarksDao from "./Bookmarks/dao";
@@ -6,6 +5,7 @@ import FollowsDao from "./Follows/dao";
 import OpportunitiesDao from "./Opportunities/dao";
 import PortfolioDao from "./PortfolioItems/dao";
 import ReviewsDao from "./Reviews/dao";
+import ActivityModel from "./Activities/model";
 import BookmarkModel from "./Bookmarks/model";
 import TracksDao from "./Tracks/dao";
 import TrackModel from "./Tracks/model";
@@ -21,6 +21,7 @@ export default async function seed() {
   await usersDao.hashStoredPasswords();
   if ((await usersDao.countUsers()) > 0) {
     await replaceFictionalTrack();
+    await repairActivityLinks();
     return;
   }
 
@@ -164,7 +165,7 @@ export default async function seed() {
   await note(ada._id, "ADDED_PORTFOLIO", "PortfolioItem", adaSong._id, "Ada Voss added “Late Train” to their portfolio.");
   await note(miles._id, "POSTED_OPPORTUNITY", "Opportunity", collab._id, "Miles Hart posted “Vocalist for a late-night EP”.");
   await note(jordan._id, "POSTED_OPPORTUNITY", "Opportunity", showcase._id, "Jordan Ellis posted “Harbor Records songwriter session”.");
-  await note(miles._id, "REVIEWED", "Review", uuidv4(), `Miles Hart reviewed ${track.name ?? "a track"}.`);
+  await note(miles._id, "REVIEWED", "Track", track.itunesId, `Miles Hart reviewed ${track.name ?? "a track"}.`);
 }
 
 async function realTrack() {
@@ -183,6 +184,45 @@ async function realTrack() {
       artworkUrl: "",
       collectionName: "I AM...SASHA FIERCE",
     };
+  }
+}
+
+async function repairActivityLinks() {
+  const tracks = await TrackModel.find().lean<{ _id: string; itunesId: string; name?: string }[]>();
+  const trackById = new Map(tracks.map((track) => [track._id, track]));
+  const reviews = await ReviewModel.find().lean<{ _id: string; author: string; itunesId: string }[]>();
+  const bookmarks = await BookmarkModel.find().lean<{ _id: string; track: string }[]>();
+  const bookmarkById = new Map(bookmarks.map((bookmark) => [bookmark._id, bookmark]));
+  const reviewed = await ActivityModel.find({ verb: "REVIEWED" }).lean<{
+    _id: string;
+    actor: string;
+    objectId?: string;
+    summary?: string;
+  }[]>();
+  for (const activity of reviewed) {
+    const owned = reviews.filter((review) => review.author === activity.actor);
+    const review = reviews.find((item) => item._id === activity.objectId) ?? (owned.length === 1 ? owned[0] : undefined);
+    if (!review?.itunesId) continue;
+    const track = tracks.find((item) => item.itunesId === review.itunesId);
+    const name = track?.name && track.name !== "Seed track" ? track.name : "Halo";
+    const summary = (activity.summary ?? "").includes("Seed track")
+      ? (activity.summary ?? "").split("Seed track").join(name)
+      : activity.summary;
+    if (activity.objectId === review.itunesId && summary === activity.summary) continue;
+    await ActivityModel.updateOne(
+      { _id: activity._id },
+      { $set: { objectId: review.itunesId, objectType: "Track", summary } },
+    );
+  }
+  const bookmarked = await ActivityModel.find({ verb: "BOOKMARKED" }).lean<{ _id: string; objectId?: string }[]>();
+  for (const activity of bookmarked) {
+    const bookmark = bookmarkById.get(activity.objectId ?? "");
+    const track = bookmark ? trackById.get(bookmark.track) : undefined;
+    if (!track?.itunesId || activity.objectId === track.itunesId) continue;
+    await ActivityModel.updateOne(
+      { _id: activity._id },
+      { $set: { objectId: track.itunesId, objectType: "Track" } },
+    );
   }
 }
 

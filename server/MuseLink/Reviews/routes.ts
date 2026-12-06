@@ -64,8 +64,8 @@ export default function ReviewRoutes(app: Express) {
     await activities.record(
       current._id,
       "REVIEWED",
-      "Review",
-      created._id,
+      "Track",
+      itunesId,
       `${current.firstName ?? current.username} reviewed ${track.name ?? "a track"}.`,
     );
     res.json({ ...created, author: toPublic(current) });

@@ -33,11 +33,12 @@ export default function PortfolioRoutes(app: Express) {
       return;
     }
     const created = await dao.createItem({ ...req.body, user: userId });
+    const itunesId = req.body?.itunesId ? String(req.body.itunesId) : "";
     await activities.record(
       userId,
       "ADDED_PORTFOLIO",
-      "PortfolioItem",
-      created._id,
+      itunesId ? "Track" : "PortfolioItem",
+      itunesId || created._id,
       `${current.firstName ?? current.username} added “${created.title}” to their portfolio.`,
     );
     res.json(created);

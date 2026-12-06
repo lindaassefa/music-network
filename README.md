@@ -57,4 +57,4 @@ Do not deploy until these values are set. The production server exits if `SESSIO
 - Vercel project root: `client`. Set `NEXT_PUBLIC_HTTP_SERVER` to the Render origin, with no trailing slash, for example `https://muselink-server.onrender.com`.
 - Render service root: `server`. `render.yaml` sets `SERVER_ENV=production` and expects `DATABASE_CONNECTION_STRING`, `CLIENT_URL`, and `SESSION_SECRET`. `CLIENT_URL` must be the exact Vercel origin, for example `https://muselink.vercel.app`. Production CORS allows that origin only.
 - Sessions are stored in the same MongoDB database. In production the cookie is `sameSite: "none"` and `secure: true`, and Express trusts the proxy. Leave `COOKIE_DOMAIN` unset unless the login cookie disappears after refresh.
-- The GitHub wiki page named `Design` is still pending. The class diagram is in `PROJECT_PLAN.md`.
+- The GitHub wiki page named `Design` is not live yet. The class diagram is in `PROJECT_PLAN.md`.

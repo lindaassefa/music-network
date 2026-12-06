@@ -48,8 +48,8 @@ export default function BookmarkRoutes(app: Express) {
     await activities.record(
       current._id,
       "BOOKMARKED",
-      "Bookmark",
-      created._id,
+      "Track",
+      itunesId,
       `${current.firstName ?? current.username} bookmarked ${track.name ?? "a track"}.`,
     );
     res.json({ ...created, track });

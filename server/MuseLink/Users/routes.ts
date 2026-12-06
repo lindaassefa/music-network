@@ -5,6 +5,12 @@ import UsersDao from "./dao";
 
 const roles: Role[] = ["ARTIST", "PRODUCER", "INDUSTRY"];
 
+const emailOk = (value: unknown) => {
+  const email = String(value ?? "").trim();
+  if (!email) return true;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+};
+
 const present = (user: UserRecord | null, viewerId?: string) => {
   if (!user) return null;
   if (viewerId && viewerId === user._id) return toOwner(user);
@@ -22,6 +28,10 @@ export default function UserRoutes(app: Express) {
     }
     if (!roles.includes(role)) {
       res.status(400).json({ message: "Choose Artist, Producer, or Industry professional." });
+      return;
+    }
+    if (!emailOk(req.body?.email)) {
+      res.status(400).json({ message: "Enter a valid email address." });
       return;
     }
     const existing = await dao.findUserByUsername(username);
@@ -92,6 +102,10 @@ export default function UserRoutes(app: Express) {
     const userId = param(req, "userId");
     if (current._id !== userId) {
       res.status(403).json({ message: "You can only edit your own profile." });
+      return;
+    }
+    if (!emailOk(req.body?.email)) {
+      res.status(400).json({ message: "Enter a valid email address." });
       return;
     }
     const updated = await dao.updateUser(userId, req.body ?? {});

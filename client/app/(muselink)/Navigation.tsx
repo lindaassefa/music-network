@@ -28,11 +28,11 @@ export default function Navigation() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-white/85 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-5xl items-center gap-2 px-4 py-3">
+      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-2 px-4 py-3">
         <Link href="/" className="mr-1 shrink-0 font-display text-2xl tracking-tight text-pop">
           MuseLink
         </Link>
-        <nav className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
+        <nav className="flex flex-1 flex-wrap items-center gap-1">
           {links.map((link) => (
             <Link
               key={link.href + link.label}

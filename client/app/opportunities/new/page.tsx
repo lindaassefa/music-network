@@ -27,8 +27,9 @@ export default function NewOpportunityPage() {
   }, [ready, currentUser, router]);
 
   const submit = async () => {
-    const amount = Number(compensation);
-    if (!title.trim() || Number.isNaN(amount)) {
+    const rawCompensation = compensation.trim();
+    const amount = Number(rawCompensation);
+    if (!title.trim() || !rawCompensation || Number.isNaN(amount)) {
       setError("Title and compensation are required.");
       return;
     }
@@ -64,7 +65,7 @@ export default function NewOpportunityPage() {
         <input id="compensation" className={`${control} text-right tabular-nums`} placeholder="1200" value={compensation} onChange={(event) => setCompensation(event.target.value)} />
       </Field>
       <Field id="deadline" label="Deadline">
-        <input id="deadline" type="date" className={control} value={deadline} onChange={(event) => setDeadline(event.target.value)} />
+        <input id="deadline" type="date" className={control} placeholder="Choose a date" value={deadline} onChange={(event) => setDeadline(event.target.value)} />
       </Field>
       <PrimaryButton onClick={submit}>Post</PrimaryButton>
     </div>

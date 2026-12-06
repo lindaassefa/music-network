@@ -184,6 +184,7 @@ function DetailsScreen() {
                 <div>
                   <textarea
                     value={editBody}
+                    placeholder="Update your review"
                     onChange={(event) => setEditBody(event.target.value)}
                     className={`${control} min-h-24`}
                     aria-label="Edit review"

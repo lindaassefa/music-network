@@ -80,7 +80,7 @@ export default function SearchScreen() {
           />
         </Field>
         <Field id="entity" label="Type">
-          <select id="entity" value={kind} onChange={(event) => setKind(event.target.value)} className={control}>
+          <select id="entity" value={kind} placeholder="Song, album, or artist" onChange={(event) => setKind(event.target.value)} className={control}>
             <option value="song">Song</option>
             <option value="album">Album</option>
             <option value="musicArtist">Artist</option>

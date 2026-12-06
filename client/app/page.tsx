@@ -13,8 +13,12 @@ import type { Opportunity } from "./(muselink)/opportunities/client";
 import { RoleBadge, Section, card } from "./(muselink)/ui";
 
 function activityHref(activity: Activity) {
-  if (activity.verb === "POSTED_OPPORTUNITY" && activity.objectId) {
-    return `/opportunities/${activity.objectId}`;
+  const id = activity.objectId ?? "";
+  if (activity.verb === "POSTED_OPPORTUNITY" && id) {
+    return `/opportunities/${id}`;
+  }
+  if ((activity.verb === "REVIEWED" || activity.verb === "BOOKMARKED" || activity.verb === "ADDED_PORTFOLIO") && /^\d+$/.test(id)) {
+    return `/details/${id}`;
   }
   return `/profile/${activity.actor}`;
 }
@@ -99,6 +103,9 @@ export default function HomePage() {
       )}
 
       <Section title="Newest members">
+        <p className="mb-3 text-sm text-stone-600">
+          Ada, Nina, Miles, and Jordan are sample accounts for the three roles. Anyone else on this list registered themselves.
+        </p>
         <ul className="grid gap-3 sm:grid-cols-2">
           {members.map((member) => (
             <li key={member._id} className={`${card} p-4`}>

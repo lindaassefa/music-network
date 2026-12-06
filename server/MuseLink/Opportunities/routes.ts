@@ -47,8 +47,10 @@ export default function OpportunityRoutes(app: Express) {
       return;
     }
     const title = String(req.body?.title ?? "").trim();
-    const compensation = Number(req.body?.compensation);
-    if (!title || Number.isNaN(compensation)) {
+    const rawCompensation = req.body?.compensation;
+    const compensationText = typeof rawCompensation === "number" ? String(rawCompensation) : String(rawCompensation ?? "").trim();
+    const compensation = Number(compensationText);
+    if (!title || compensationText === "" || Number.isNaN(compensation)) {
       res.status(400).json({ message: "Title and compensation are required." });
       return;
     }

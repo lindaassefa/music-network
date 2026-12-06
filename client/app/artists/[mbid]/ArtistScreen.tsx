@@ -19,6 +19,19 @@ export default function ArtistScreen({ mbid }: { mbid: string }) {
   const router = useRouter();
   const params = useSearchParams();
   const offset = Math.max(0, Number(params.get("offset") || 0) || 0);
+  const criteria = params.get("criteria") || "";
+  const listOffset = params.get("listOffset") || "0";
+  const backHref = criteria
+    ? `/discover?${new URLSearchParams({ criteria, offset: listOffset }).toString()}`
+    : "/discover";
+  const withReturn = (id: string, releaseOffset = 0) => {
+    const query = new URLSearchParams();
+    if (criteria) query.set("criteria", criteria);
+    if (listOffset && listOffset !== "0") query.set("listOffset", listOffset);
+    if (releaseOffset) query.set("offset", String(releaseOffset));
+    const text = query.toString();
+    return `/artists/${id}${text ? `?${text}` : ""}`;
+  };
   const { currentUser } = useAccountContext();
   const [artist, setArtist] = useState<CatalogArtist | null>(null);
   const [releases, setReleases] = useState<ReleaseGroup[]>([]);
@@ -78,7 +91,7 @@ export default function ArtistScreen({ mbid }: { mbid: string }) {
 
   const toggle = async () => {
     if (!currentUser || !artist) {
-      router.push(`/login?return=${encodeURIComponent(`/artists/${mbid}`)}`);
+      router.push(`/login?return=${encodeURIComponent(withReturn(mbid, offset))}`);
       return;
     }
     if (saved) {
@@ -95,7 +108,7 @@ export default function ArtistScreen({ mbid }: { mbid: string }) {
     return (
       <div>
         <ErrorText>{error || "MusicBrainz did not return that artist."}</ErrorText>
-        <Link href="/discover" className="underline">Back to Discover</Link>
+        <Link href={backHref} className="underline">Back to Discover</Link>
       </div>
     );
   }
@@ -103,7 +116,7 @@ export default function ArtistScreen({ mbid }: { mbid: string }) {
   return (
     <div>
       <p className="mb-3 text-sm">
-        <Link href="/discover" className="underline">Back to Discover</Link>
+        <Link href={backHref} className="underline">Back to Discover</Link>
       </p>
       <p className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-pop">MusicBrainz listing</p>
       <h1 className="text-3xl text-ink">{artist.name}</h1>
@@ -156,7 +169,7 @@ export default function ArtistScreen({ mbid }: { mbid: string }) {
               type="button"
               className="underline disabled:text-stone-400"
               disabled={offset === 0}
-              onClick={() => router.push(`/artists/${mbid}?offset=${Math.max(0, offset - limit)}`)}
+              onClick={() => router.push(withReturn(mbid, Math.max(0, offset - limit)))}
             >
               Previous
             </button>
@@ -167,7 +180,7 @@ export default function ArtistScreen({ mbid }: { mbid: string }) {
               type="button"
               className="underline disabled:text-stone-400"
               disabled={offset + limit >= count}
-              onClick={() => router.push(`/artists/${mbid}?offset=${offset + limit}`)}
+              onClick={() => router.push(withReturn(mbid, offset + limit))}
             >
               Next
             </button>
@@ -179,7 +192,7 @@ export default function ArtistScreen({ mbid }: { mbid: string }) {
           <ul className="space-y-2">
             {artist.credits.map((credit) => (
               <li key={`${credit.mbid}-${credit.type}`}>
-                <Link href={`/artists/${credit.mbid}`} className="underline">
+                <Link href={withReturn(credit.mbid)} className="underline">
                   {credit.name}
                 </Link>
                 <span className="ml-2 text-sm text-stone-500">{credit.type}</span>
