@@ -50,6 +50,13 @@ Created the first time the database is empty. Password for each account is `pass
 
 The seeded track bookmark and review use a real iTunes recording when that lookup succeeds.
 
+## Repositories
+
+- Client: https://github.com/lindaassefa/music-network-client
+- Server: https://github.com/lindaassefa/music-network-server
+
+This repository contains both apps together.
+
 ## Deploy
 
 Do not deploy until these values are set. The production server exits if `SESSION_SECRET` or `CLIENT_URL` is missing. A production client build fails if `NEXT_PUBLIC_HTTP_SERVER` is missing. There is no localhost fallback in production.
