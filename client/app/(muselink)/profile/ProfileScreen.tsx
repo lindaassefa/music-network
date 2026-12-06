@@ -223,7 +223,10 @@ export default function ProfileScreen({ profileId }: { profileId?: string }) {
             <input id="location" className={control} placeholder="City" value={form.location ?? ""} onChange={(event) => setField("location", event.target.value)} />
           </Field>
           <Field id="visibility" label="Profile visibility">
-            <select id="visibility" className={control} placeholder="Public or private" value={form.profileVisibility ?? "PUBLIC"} onChange={(event) => setField("profileVisibility", event.target.value)}>
+            <select id="visibility" className={control} value={form.profileVisibility ?? "PUBLIC"} onChange={(event) => setField("profileVisibility", event.target.value)}>
+              <option value="" disabled>
+                Public or private
+              </option>
               <option value="PUBLIC">Public</option>
               <option value="PRIVATE">Private</option>
             </select>

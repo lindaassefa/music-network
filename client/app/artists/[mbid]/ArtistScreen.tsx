@@ -191,10 +191,14 @@ export default function ArtistScreen({ mbid }: { mbid: string }) {
         {artist.credits && artist.credits.length > 0 ? (
           <ul className="space-y-2">
             {artist.credits.map((credit) => (
-              <li key={`${credit.mbid}-${credit.type}`}>
-                <Link href={withReturn(credit.mbid)} className="underline">
-                  {credit.name}
-                </Link>
+              <li key={`${credit.mbid ?? credit.name}-${credit.type}`}>
+                {credit.mbid ? (
+                  <Link href={withReturn(credit.mbid)} className="underline">
+                    {credit.name}
+                  </Link>
+                ) : (
+                  <span>{credit.name}</span>
+                )}
                 <span className="ml-2 text-sm text-stone-500">{credit.type}</span>
               </li>
             ))}
