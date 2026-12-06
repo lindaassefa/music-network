@@ -14,7 +14,7 @@ This file is the plan only. Application code comes after it.
 
 | Item | Status |
 | --- | --- |
-| GitHub UML Design wiki | The diagram is ready. GitHub has not created the wiki repository yet, so the page named `Design` is not live. |
+| GitHub UML Design wiki | Published at https://github.com/lindaassefa/music-network/wiki/Design. The same diagram is in section 2. |
 | Database relationship requirements | Clarified in section 2. Each association is counted once. |
 
 ## Stack
@@ -245,7 +245,7 @@ The original feature list covers accounts, three roles, profiles, iTunes search,
 | Three domain models | PortfolioItem, Opportunity, and Review. Activity and Track are additional collections the features need |
 | Three user models | Artist, Producer, and IndustryProfessional |
 | Two one-to-many relationships and two many-to-many relationships | Section 2. Each association is listed there once |
-| UML on a wiki page named Design, with at least five classes | Diagram is ready. The wiki page is not live yet. |
+| UML on a wiki page named Design, with at least five classes | Published on the wiki page named Design |
 | External API supports search, bookmark, and details | iTunes search and lookup, with bookmarks stored in Mongo |
 | A read-only API requires the local database | Users and relationships are in Mongo. iTunes is only the catalog |
 
@@ -679,6 +679,6 @@ I will walk through these in the browser before submitting.
 
 - [ ] GitHub repository link.
 - [ ] Vercel URL and Render URL.
-- [ ] GitHub UML Design wiki. Page name is `Design`. The diagram is ready. The wiki repository is not created yet.
+- [x] GitHub UML Design wiki. Page name is `Design`.
 - [ ] Seed accounts for one artist, one producer, and one industry professional, with passwords documented for grading.
 - [ ] The bottom of the assignment page checked again, in case the missing field-validation items were added back.
