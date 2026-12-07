@@ -30,7 +30,7 @@ export default function Navigation() {
     <header className="sticky top-0 z-20 border-b border-line bg-white/85 backdrop-blur">
       <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-2 px-4 py-3">
         <Link href="/" className="mr-1 shrink-0 font-display text-2xl tracking-tight text-pop">
-          MuseLink
+          music-network
         </Link>
         <nav className="flex flex-1 flex-wrap items-center gap-1">
           {links.map((link) => (

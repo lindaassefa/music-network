@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useAccountContext } from "./(muselink)/account/AccountContext";
-import * as accountClient from "./(muselink)/account/client";
-import type { User } from "./(muselink)/account/types";
-import * as feedClient from "./(muselink)/feed/client";
-import type { Activity } from "./(muselink)/feed/client";
-import { displayName, formatDate, formatMoney, roleLabel } from "./(muselink)/format";
-import * as opportunityClient from "./(muselink)/opportunities/client";
-import type { Opportunity } from "./(muselink)/opportunities/client";
-import { RoleBadge, Section, card } from "./(muselink)/ui";
+import { useAccountContext } from "./(music-network)/account/AccountContext";
+import * as accountClient from "./(music-network)/account/client";
+import type { User } from "./(music-network)/account/types";
+import * as feedClient from "./(music-network)/feed/client";
+import type { Activity } from "./(music-network)/feed/client";
+import { displayName, formatDate, formatMoney, roleLabel } from "./(music-network)/format";
+import * as opportunityClient from "./(music-network)/opportunities/client";
+import type { Opportunity } from "./(music-network)/opportunities/client";
+import { RoleBadge, Section, card } from "./(music-network)/ui";
 
 function activityHref(activity: Activity) {
   const id = activity.objectId ?? "";
@@ -60,7 +60,7 @@ export default function HomePage() {
     <div>
       <section className={`${card} overflow-hidden px-6 py-8 sm:px-8`}>
         <p className="text-xs font-medium uppercase tracking-[0.22em] text-pop">For working musicians</p>
-        <h1 className="mt-2 text-4xl text-pop sm:text-5xl">MuseLink</h1>
+        <h1 className="mt-2 text-4xl text-pop sm:text-5xl">music-network</h1>
         <p className="mt-3 max-w-2xl text-stone-700">
           A professional network for artists, producers, and music industry professionals. Find
           people to work with, keep a portfolio, and search the iTunes catalog.

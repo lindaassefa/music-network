@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { useAccountContext } from "../(muselink)/account/AccountContext";
-import * as client from "../(muselink)/account/client";
-import type { Role } from "../(muselink)/account/types";
-import { ErrorText, Field, PasswordField, PrimaryButton, card, control } from "../(muselink)/ui";
+import { useAccountContext } from "../(music-network)/account/AccountContext";
+import * as client from "../(music-network)/account/client";
+import type { Role } from "../(music-network)/account/types";
+import { ErrorText, Field, PasswordField, PrimaryButton, card, control } from "../(music-network)/ui";
 
 const roles: { value: Role; label: string }[] = [
   { value: "ARTIST", label: "Artist" },

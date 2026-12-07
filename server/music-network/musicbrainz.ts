@@ -1,4 +1,4 @@
-const USER_AGENT = "MuseLink/1.0 (Northeastern Web Development student project)";
+const USER_AGENT = "music-network/1.0 (Northeastern Web Development student project)";
 
 export class CatalogError extends Error {
   status: number;

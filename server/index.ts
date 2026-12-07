@@ -4,21 +4,21 @@ import cors from "cors";
 import express from "express";
 import session from "express-session";
 import mongoose from "mongoose";
-import ActivityRoutes from "./MuseLink/Activities/routes";
-import ApplicationRoutes from "./MuseLink/Applications/routes";
-import BookmarkRoutes from "./MuseLink/Bookmarks/routes";
-import FollowRoutes from "./MuseLink/Follows/routes";
-import ArtistBookmarkRoutes from "./MuseLink/ArtistBookmarks/routes";
-import ItunesRoutes from "./MuseLink/Itunes/routes";
-import MusicBrainzRoutes from "./MuseLink/MusicBrainz/routes";
-import OpportunityRoutes from "./MuseLink/Opportunities/routes";
-import PortfolioRoutes from "./MuseLink/PortfolioItems/routes";
-import ReviewRoutes from "./MuseLink/Reviews/routes";
-import seed from "./MuseLink/seed";
-import UserRoutes from "./MuseLink/Users/routes";
+import ActivityRoutes from "./music-network/Activities/routes";
+import ApplicationRoutes from "./music-network/Applications/routes";
+import BookmarkRoutes from "./music-network/Bookmarks/routes";
+import FollowRoutes from "./music-network/Follows/routes";
+import ArtistBookmarkRoutes from "./music-network/ArtistBookmarks/routes";
+import ItunesRoutes from "./music-network/Itunes/routes";
+import MusicBrainzRoutes from "./music-network/MusicBrainz/routes";
+import OpportunityRoutes from "./music-network/Opportunities/routes";
+import PortfolioRoutes from "./music-network/PortfolioItems/routes";
+import ReviewRoutes from "./music-network/Reviews/routes";
+import seed from "./music-network/seed";
+import UserRoutes from "./music-network/Users/routes";
 
 const CONNECTION_STRING =
-  process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/muselink";
+  process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/music-network";
 const production = process.env.SERVER_ENV !== "development";
 
 if (production && !process.env.SESSION_SECRET) {
@@ -46,7 +46,7 @@ app.use(
 );
 
 const sessionOptions: session.SessionOptions = {
-  secret: process.env.SESSION_SECRET || "muselink-dev",
+  secret: process.env.SESSION_SECRET || "music-network-dev",
   resave: false,
   saveUninitialized: false,
   store: MongoStore.create({ mongoUrl: CONNECTION_STRING }),
@@ -63,7 +63,7 @@ app.use(session(sessionOptions));
 app.use(express.json());
 
 app.get("/api/hello", (_req, res) => {
-  res.json({ message: "MuseLink server" });
+  res.json({ message: "music-network server" });
 });
 
 UserRoutes(app);

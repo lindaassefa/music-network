@@ -1,5 +1,5 @@
 import "express-session";
-import type { UserRecord } from "./MuseLink/types";
+import type { UserRecord } from "./music-network/types";
 
 declare module "express-session" {
   interface SessionData {

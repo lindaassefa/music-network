@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useAccountContext } from "../../(muselink)/account/AccountContext";
-import * as applicationClient from "../../(muselink)/applications/client";
-import type { Application } from "../../(muselink)/applications/client";
-import { displayName, formatDate, formatMoney, roleLabel } from "../../(muselink)/format";
-import * as opportunityClient from "../../(muselink)/opportunities/client";
-import type { Opportunity } from "../../(muselink)/opportunities/client";
-import { ErrorText, Field, PrimaryButton, Section, card, control, quietButton } from "../../(muselink)/ui";
+import { useAccountContext } from "../../(music-network)/account/AccountContext";
+import * as applicationClient from "../../(music-network)/applications/client";
+import type { Application } from "../../(music-network)/applications/client";
+import { displayName, formatDate, formatMoney, roleLabel } from "../../(music-network)/format";
+import * as opportunityClient from "../../(music-network)/opportunities/client";
+import type { Opportunity } from "../../(music-network)/opportunities/client";
+import { ErrorText, Field, PrimaryButton, Section, card, control, quietButton } from "../../(music-network)/ui";
 
 export default function OpportunityPage() {
   const params = useParams<{ opportunityId: string }>();

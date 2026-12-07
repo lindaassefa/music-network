@@ -1,8 +1,8 @@
-# MuseLink Project Plan
+# music-network Project Plan
 
-Open-ended final project, Fall 2026. MuseLink is a professional networking site for musicians, producers, and music-industry professionals. Artists keep a portfolio and apply for work. Producers post collaboration opportunities and review applicants. Industry professionals, such as A&R, managers, and bookers, look for talent and post paid opportunities.
+Open-ended final project, Fall 2026. music-network is a professional networking site for musicians, producers, and music-industry professionals. Artists keep a portfolio and apply for work. Producers post collaboration opportunities and review applicants. Industry professionals, such as A&R, managers, and bookers, look for talent and post paid opportunities.
 
-Track search, artwork, and audio previews come from the iTunes Search API. Artist discovery, genres, discographies, and collaboration credits come from the MusicBrainz API. Accounts, follows, portfolios, opportunities, applications, bookmarks, reviews, and the activity feed are stored in MongoDB. MusicBrainz artists are catalog records, not MuseLink accounts.
+Track search, artwork, and audio previews come from the iTunes Search API. Artist discovery, genres, discographies, and collaboration credits come from the MusicBrainz API. Accounts, follows, portfolios, opportunities, applications, bookmarks, reviews, and the activity feed are stored in MongoDB. MusicBrainz artists are catalog records, not music-network accounts.
 
 This is a graduate project, so the data model needs three user roles, three domain objects, two one-to-many relationships, and two many-to-many relationships.
 
@@ -21,7 +21,7 @@ This file is the plan only. Application code comes after it.
 
 The stack matches what we have been using for Kambaz this semester.
 
-- Frontend: Next.js, TypeScript, and Tailwind CSS, deployed on Vercel. The assignment mentions Bootstrap as an example from the older write-up. This term's client already uses Tailwind, so MuseLink will too. Padding, margins, alignment, and consistent dates still need to be visible in the UI.
+- Frontend: Next.js, TypeScript, and Tailwind CSS, deployed on Vercel. The assignment mentions Bootstrap as an example from the older write-up. This term's client already uses Tailwind, so music-network will too. Padding, margins, alignment, and consistent dates still need to be visible in the UI.
 - Backend: Node.js, Express, and TypeScript, deployed on Render. The API is a separate app, the same way `webdev-server` is separate from the Next client.
 - Database: MongoDB Atlas and Mongoose.
 - External APIs: iTunes Search API for tracks, albums, artwork, and 30-second previews. MusicBrainz for artist search, artist details, genres, discographies, and collaboration credits. Cover Art Archive supplies release artwork when MusicBrainz has a cover. All three are free and read-only. The local database is still required.
@@ -42,7 +42,7 @@ The server and the client data layer follow Kambaz. The screen URLs follow the a
 - `seed.ts` runs after Mongo connects so Home has real records to show.
 - Production cookies follow the Kambaz setup: `sameSite: "none"` and `secure: true` when `SERVER_ENV` is not `development`. The session is stored in MongoDB through `connect-mongo`, so a server restart keeps the login. `SESSION_SECRET` and `CLIENT_URL` are required in production. CORS in production allows only `CLIENT_URL`. In development it also allows localhost on ports 3000 and 3001.
 
-Kambaz sends users to `/account/signin` and then `/dashboard`, and many of its pages require login. The assignment asks for `/` as the first page, along with `/login`, `/profile`, `/profile/{profileId}`, `/search`, and `/details/{id}`. Most MuseLink pages stay available to anonymous visitors. Reusing the Kambaz page map would miss those requirements, so only the server pattern is reused.
+Kambaz sends users to `/account/signin` and then `/dashboard`, and many of its pages require login. The assignment asks for `/` as the first page, along with `/login`, `/profile`, `/profile/{profileId}`, `/search`, and `/details/{id}`. Most music-network pages stay available to anonymous visitors. Reusing the Kambaz page map would miss those requirements, so only the server pattern is reused.
 
 Profile ids, iTunes ids, MusicBrainz ids, search text, page offsets, and opportunity ids belong in the URL, so a reload shows the same page. Closing the privacy banner can use `localStorage`, since that is a browser preference and not page content.
 
@@ -52,7 +52,7 @@ iTunes stays the source for `/search` and `/details/{itunesId}`. The browser sti
 
 MusicBrainz is a second read-only source, used for people and groups in the public music catalog. Express proxies it and sends the User-Agent MusicBrainz requires. Requests are queued so the app stays near one request per second. A 503 or 429 from MusicBrainz is returned to the client as a busy message, and the page keeps the search text so the user can try again.
 
-`/discover` searches artists. `/discover?criteria={name}&offset={n}` is the result page. `/artists/{mbid}` shows the MusicBrainz name, type, country, genres, a page of release groups, and artist-to-artist relationship credits such as collaboration or band membership. Release covers, when they exist, come from Cover Art Archive. The page states that the listing is not a MuseLink profile. Bookmarking an artist stores a `CatalogArtist` snapshot and an `ArtistBookmark`. It does not create a user, and the name is not matched to a registered account.
+`/discover` searches artists. `/discover?criteria={name}&offset={n}` is the result page. `/artists/{mbid}` shows the MusicBrainz name, type, country, genres, a page of release groups, and artist-to-artist relationship credits such as collaboration or band membership. Release covers, when they exist, come from Cover Art Archive. The page states that the listing is not a music-network profile. Bookmarking an artist stores a `CatalogArtist` snapshot and an `ArtistBookmark`. It does not create a user, and the name is not matched to a registered account.
 
 Seed data is still the four test accounts and their follows, portfolios, opportunities, and applications. Those records are for authentication and role checks. The seeded track bookmark and review point at a real iTunes recording when the lookup succeeds.
 
@@ -78,7 +78,7 @@ music-network/
       opportunities/[opportunityId]/page.tsx
       applications/page.tsx
       privacy/page.tsx
-      (muselink)/
+      (music-network)/
         Navigation.tsx
         account/AccountContext.tsx
         account/Session.tsx
@@ -94,7 +94,7 @@ music-network/
         feed/client.ts
   server/
     index.ts
-    MuseLink/
+    music-network/
       seed.ts
       Users/
       PortfolioItems/
@@ -115,7 +115,7 @@ music-network/
 
 The original feature list covers accounts, three roles, profiles, iTunes search, portfolios, follow, a feed, opportunities, and applications. Reading the assignment against that list turns up several items that are easy to miss. They are part of the plan so they are not left until the demo.
 
-1. Graduate work asks for three user models, each with at least one field of its own. A single User schema with a `role` string would not meet that. MuseLink will use one base schema and three Mongoose discriminators: Artist, Producer, and IndustryProfessional. Signup and the session can still work the way they do in Kambaz.
+1. Graduate work asks for three user models, each with at least one field of its own. A single User schema with a `role` string would not meet that. music-network will use one base schema and three Mongoose discriminators: Artist, Producer, and IndustryProfessional. Signup and the session can still work the way they do in Kambaz.
 
 2. The three domain objects are PortfolioItem, Opportunity, and Review. Reviews were not in the original feature list. The details page has to show related records from the local database and link to the users who created them. Reviews are that related data. Bookmarks do not provide an author list.
 
@@ -150,7 +150,7 @@ The original feature list covers accounts, three roles, profiles, iTunes search,
 
 14. Every page includes the main navigation and a way back to Home. Details links back to the search that opened it. Opportunity details link back to the list.
 
-15. Form errors stay next to the field, and the values the user typed remain in the form. A failed login shows a message. The current Kambaz sign-in screen hides that error, so MuseLink should not copy that part.
+15. Form errors stay next to the field, and the values the user typed remain in the form. A failed login shows a message. The current Kambaz sign-in screen hides that error, so music-network should not copy that part.
 
 16. The styling section asks for currency with a symbol and two decimals, and for numbers to be right aligned. Opportunity compensation is stored as a dollar amount and displayed as `$1,200.00`, right aligned. Follower and application counts are right aligned. Text is left aligned. Dates use one format everywhere: `Nov 30, 2026`.
 
@@ -162,11 +162,11 @@ The original feature list covers accounts, three roles, profiles, iTunes search,
 
 20. Registration asks for one role with a required radio button. The assignment allows multiple roles if the user is only in one role at a time, or a toggle between roles. One role per account is enough, provided the three interfaces are actually different. A role switcher is out of scope.
 
-## 1. Assignment requirements and the MuseLink feature
+## 1. Assignment requirements and the music-network feature
 
 ### Pages
 
-| Requirement | MuseLink feature |
+| Requirement | music-network feature |
 | --- | --- |
 | At least six screens: Login/Register, Home, Profile, Search/results, Details | `/login`, `/register`, `/`, `/profile`, `/profile/{profileId}`, `/search`, `/details/{itunesId}`. Also opportunities, applications, and privacy |
 | Home at `/` or `/home`, and it is the first page | `/` |
@@ -203,7 +203,7 @@ The original feature list covers accounts, three roles, profiles, iTunes search,
 
 ### Layout and interaction
 
-| Requirement | MuseLink feature |
+| Requirement | music-network feature |
 | --- | --- |
 | Usable on desktop, tablet, and phone | One column below 768px and multiple columns above it. I will check phone, tablet, and desktop widths |
 | No unintentional overlap, wrapping, or scrollbars | Flexible widths, and no nested scroll regions |
@@ -226,7 +226,7 @@ The original feature list covers accounts, three roles, profiles, iTunes search,
 
 ### Architecture, services, and data
 
-| Requirement | MuseLink feature |
+| Requirement | music-network feature |
 | --- | --- |
 | Variables and functions stay out of the global namespace | Feature modules and DAO functions |
 | Pages load without a full reload | Next.js `Link` and `router.push` |
@@ -456,7 +456,7 @@ Every page uses the same shell: navigation, the current user or the sign-in link
 
 | Route | Available signed out | Contents |
 | --- | --- | --- |
-| `/` | Yes | A short description of MuseLink. Anonymous visitors see new members, open opportunities, and public activity. A signed-in user also sees their latest portfolio item, application, or opportunity |
+| `/` | Yes | A short description of music-network. Anonymous visitors see new members, open opportunities, and public activity. A signed-in user also sees their latest portfolio item, application, or opportunity |
 | `/login` | Yes | Username, a password field with show and hide, an error message, and a link to register. A `return` query sends the user back after a successful login |
 | `/register` | Yes | Name, username, password with show and hide, email, a required role radio, validation errors, and a link to login. Success opens `/profile` with the session started |
 | `/profile` | No | The current user's profile. With no session, the page goes to `/login?return=/profile`. It includes the editor, private fields, role-specific fields, and sign out |

@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { itemName, searchItunes, type ItunesItem } from "../(muselink)/itunes/client";
-import { ErrorText, Field, PrimaryButton, card, control } from "../(muselink)/ui";
+import { itemName, searchItunes, type ItunesItem } from "../(music-network)/itunes/client";
+import { ErrorText, Field, PrimaryButton, card, control } from "../(music-network)/ui";
 
 export default function SearchScreen() {
   const router = useRouter();

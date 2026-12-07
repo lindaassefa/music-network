@@ -158,10 +158,10 @@ export default async function seed() {
     summary: string,
   ) => activities.record(actor, verb, objectType, objectId, summary);
 
-  await note(ada._id, "JOINED", "User", ada._id, "Ada Voss joined MuseLink.");
-  await note(nina._id, "JOINED", "User", nina._id, "Nina Cole joined MuseLink.");
-  await note(miles._id, "JOINED", "User", miles._id, "Miles Hart joined MuseLink.");
-  await note(jordan._id, "JOINED", "User", jordan._id, "Jordan Ellis joined MuseLink.");
+  await note(ada._id, "JOINED", "User", ada._id, "Ada Voss joined music-network.");
+  await note(nina._id, "JOINED", "User", nina._id, "Nina Cole joined music-network.");
+  await note(miles._id, "JOINED", "User", miles._id, "Miles Hart joined music-network.");
+  await note(jordan._id, "JOINED", "User", jordan._id, "Jordan Ellis joined music-network.");
   await note(ada._id, "ADDED_PORTFOLIO", "PortfolioItem", adaSong._id, "Ada Voss added “Late Train” to their portfolio.");
   await note(miles._id, "POSTED_OPPORTUNITY", "Opportunity", collab._id, "Miles Hart posted “Vocalist for a late-night EP”.");
   await note(jordan._id, "POSTED_OPPORTUNITY", "Opportunity", showcase._id, "Jordan Ellis posted “Harbor Records songwriter session”.");

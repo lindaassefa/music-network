@@ -366,7 +366,7 @@ export default function ProfileScreen({ profileId }: { profileId?: string }) {
 
           <Section title="Saved catalog artists">
             <p className="mb-2 text-sm text-stone-600">
-              These are MusicBrainz listings, not MuseLink profiles.
+              These are MusicBrainz listings, not music-network profiles.
             </p>
             <ul className="space-y-2">
               {artistBookmarks.map((bookmark) => (

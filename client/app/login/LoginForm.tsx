@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { useAccountContext } from "../(muselink)/account/AccountContext";
-import * as client from "../(muselink)/account/client";
-import { ErrorText, PasswordField, PrimaryButton, card, control } from "../(muselink)/ui";
+import { useAccountContext } from "../(music-network)/account/AccountContext";
+import * as client from "../(music-network)/account/client";
+import { ErrorText, PasswordField, PrimaryButton, card, control } from "../(music-network)/ui";
 
 function safeReturn(value: string | null) {
   if (!value || !value.startsWith("/") || value.startsWith("//")) return "/";

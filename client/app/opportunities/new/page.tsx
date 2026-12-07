@@ -2,10 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useAccountContext } from "../../(muselink)/account/AccountContext";
-import { splitList } from "../../(muselink)/format";
-import * as client from "../../(muselink)/opportunities/client";
-import { ErrorText, Field, PrimaryButton, card, control } from "../../(muselink)/ui";
+import { useAccountContext } from "../../(music-network)/account/AccountContext";
+import { splitList } from "../../(music-network)/format";
+import * as client from "../../(music-network)/opportunities/client";
+import { ErrorText, Field, PrimaryButton, card, control } from "../../(music-network)/ui";
 
 export default function NewOpportunityPage() {
   const router = useRouter();

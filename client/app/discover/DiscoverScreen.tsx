@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { catalogMessage, searchArtists, type CatalogArtist } from "../(muselink)/musicbrainz/client";
-import { ErrorText, Field, PrimaryButton, card, control } from "../(muselink)/ui";
+import { catalogMessage, searchArtists, type CatalogArtist } from "../(music-network)/musicbrainz/client";
+import { ErrorText, Field, PrimaryButton, card, control } from "../(music-network)/ui";
 
 export default function DiscoverScreen() {
   const router = useRouter();
@@ -55,7 +55,7 @@ export default function DiscoverScreen() {
     <div>
       <h1 className="text-3xl text-ink">Discover artists</h1>
       <p className="mb-4 max-w-2xl text-sm text-stone-600">
-        These listings come from MusicBrainz. They are not MuseLink profiles, and saving one does
+        These listings come from MusicBrainz. They are not music-network profiles, and saving one does
         not create an account.
       </p>
       <ErrorText>{error}</ErrorText>

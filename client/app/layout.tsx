@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist } from "next/font/google";
 import Link from "next/link";
-import { AccountProvider } from "./(muselink)/account/AccountContext";
-import Session from "./(muselink)/account/Session";
-import AccountBar from "./(muselink)/AccountBar";
-import Navigation from "./(muselink)/Navigation";
-import PrivacyBanner from "./(muselink)/PrivacyBanner";
+import { AccountProvider } from "./(music-network)/account/AccountContext";
+import Session from "./(music-network)/account/Session";
+import AccountBar from "./(music-network)/AccountBar";
+import Navigation from "./(music-network)/Navigation";
+import PrivacyBanner from "./(music-network)/PrivacyBanner";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,7 +19,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "MuseLink",
+  title: "music-network",
   description: "A professional network for artists, producers, and music industry professionals.",
 };
 
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
           <footer className="mt-8 border-t border-line bg-white/70 px-4 py-5 text-sm text-stone-600">
             <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4">
-              <p className="font-display text-base text-pop">MuseLink</p>
+              <p className="font-display text-base text-pop">music-network</p>
               <div className="flex gap-4">
                 <Link href="/" className="hover:text-ink">
                   Home

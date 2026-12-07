@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { useAccountContext } from "../../(muselink)/account/AccountContext";
-import * as bookmarkClient from "../../(muselink)/bookmarks/client";
-import { displayName, formatDate, formatDuration } from "../../(muselink)/format";
-import { itemName, lookupItunes, type ItunesItem } from "../../(muselink)/itunes/client";
-import * as portfolioClient from "../../(muselink)/portfolio/client";
-import * as reviewClient from "../../(muselink)/reviews/client";
-import type { Review } from "../../(muselink)/reviews/client";
-import { ErrorText, Field, PrimaryButton, Section, card, quietButton, control } from "../../(muselink)/ui";
+import { useAccountContext } from "../../(music-network)/account/AccountContext";
+import * as bookmarkClient from "../../(music-network)/bookmarks/client";
+import { displayName, formatDate, formatDuration } from "../../(music-network)/format";
+import { itemName, lookupItunes, type ItunesItem } from "../../(music-network)/itunes/client";
+import * as portfolioClient from "../../(music-network)/portfolio/client";
+import * as reviewClient from "../../(music-network)/reviews/client";
+import type { Review } from "../../(music-network)/reviews/client";
+import { ErrorText, Field, PrimaryButton, Section, card, quietButton, control } from "../../(music-network)/ui";
 
 function DetailsScreen() {
   const params = useParams<{ itunesId: string }>();

@@ -3,17 +3,17 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useAccountContext } from "../../(muselink)/account/AccountContext";
-import * as bookmarkClient from "../../(muselink)/artistBookmarks/client";
-import { formatDate } from "../../(muselink)/format";
+import { useAccountContext } from "../../(music-network)/account/AccountContext";
+import * as bookmarkClient from "../../(music-network)/artistBookmarks/client";
+import { formatDate } from "../../(music-network)/format";
 import {
   catalogMessage,
   findArtist,
   findReleases,
   type CatalogArtist,
   type ReleaseGroup,
-} from "../../(muselink)/musicbrainz/client";
-import { ErrorText, PrimaryButton, Section, card } from "../../(muselink)/ui";
+} from "../../(music-network)/musicbrainz/client";
+import { ErrorText, PrimaryButton, Section, card } from "../../(music-network)/ui";
 
 export default function ArtistScreen({ mbid }: { mbid: string }) {
   const router = useRouter();
@@ -124,7 +124,7 @@ export default function ArtistScreen({ mbid }: { mbid: string }) {
         {[artist.artistType, artist.country, artist.disambiguation].filter(Boolean).join(" · ")}
       </p>
       <p className="mt-3 max-w-2xl text-sm">
-        This is a public catalog record. It is not a MuseLink profile, and MuseLink does not create
+        This is a public catalog record. It is not a music-network profile, and music-network does not create
         an account for this artist.
       </p>
       <ErrorText>{error}</ErrorText>

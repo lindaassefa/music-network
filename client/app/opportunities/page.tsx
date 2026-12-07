@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useAccountContext } from "../(muselink)/account/AccountContext";
-import { displayName, formatDate, formatMoney } from "../(muselink)/format";
-import { card } from "../(muselink)/ui";
-import * as client from "../(muselink)/opportunities/client";
-import type { Opportunity } from "../(muselink)/opportunities/client";
+import { useAccountContext } from "../(music-network)/account/AccountContext";
+import { displayName, formatDate, formatMoney } from "../(music-network)/format";
+import { card } from "../(music-network)/ui";
+import * as client from "../(music-network)/opportunities/client";
+import type { Opportunity } from "../(music-network)/opportunities/client";
 
 export default function OpportunitiesPage() {
   const { currentUser } = useAccountContext();
